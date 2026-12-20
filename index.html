@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chiến Dịch Điện Biên Phủ 1954 — Cổng Học Liệu Lịch Sử Tương Tác</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter (nội dung) và Merriweather (tiêu đề lịch sử) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Cấu hình màu sắc và font chữ tùy chỉnh cho Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        parchment: '#FAF7F2',
+                        olive: {
+                            800: '#2A3B2C',
+                            900: '#1D2A1F',
+                        },
+                        crimson: {
+                            600: '#B91C1C',
+                            700: '#991B1B',
+                            800: '#7F1D1D',
+                        },
+                        bronze: {
+                            500: '#B48A3E',
+                            600: '#96702B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hiệu ứng mạch đập cho các cứ điểm đang giao tranh trên bản đồ SVG */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.9; }
+            70% { transform: scale(1.6); opacity: 0; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+        .pulse-node {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        /* Hiệu ứng vẽ đường giao thông hào vây lấn */
+        .trench-line {
+            stroke-dasharray: 8 5;
+            transition: opacity 0.5s ease;
+        }
+        /* Hiệu ứng ảnh tư liệu lịch sử */
+        .archival-photo {
+            filter: sepia(18%) contrast(105%);
+            transition: filter 0.3s ease, transform 0.4s ease;
+        }
+        .archival-photo:hover {
+            filter: sepia(0%) contrast(102%);
+        }
+    </style>
+</head>
+<body class="bg-parchment text-slate-800 font-sans antialiased selection:bg-crimson-700 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG (HEADER) ==================== -->
+    <header class="sticky top-0 z-40 bg-olive-900/95 backdrop-blur-md text-white border-b border-bronze-500/30 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo & Tên chuyên đề -->
+                <a href="#top" class="flex items-center space-x-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-crimson-700 flex items-center justify-center border border-bronze-500 shadow-inner group-hover:bg-crimson-600 transition">
+                        <!-- Biểu tượng ngôi sao vàng -->
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-base sm:text-lg tracking-wide block leading-tight">ĐIỆN BIÊN PHỦ 1954</span>
+                        <span class="text-[11px] text-amber-200/80 uppercase tracking-widest block">Học liệu lịch sử tương tác</span>
+                    </div>
+                </a>
+
+                <!-- Menu cho màn hình lớn -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium">
+                    <a href="#tuong-quan" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Tương quan lực lượng</a>
+                    <a href="#ban-do" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Bản đồ chiến thuật</a>
+                    <a href="#dien-bien" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Diễn biến 3 đợt</a>
+                    <a href="#tu-lieu-anh" class="px-3 py-2 rounded-lg hover:bg-white/10 transition">Tư liệu ảnh</a>
+                    <a href="#trac-nghiem" class="ml-2 px-4 py-2 rounded-lg bg-crimson-700 hover:bg-crimson-600 text-white font-semibold shadow transition">Trắc nghiệm</a>
+                </nav>
+
+                <!-- Nút mở menu trên di động -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2 rounded-lg hover:bg-white/10 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu di động xổ xuống -->
+        <div id="mobile-menu" class="hidden md:hidden bg-olive-800 border-t border-white/10 px-4 pt-2 pb-4 space-y-1">
+            <a href="#tuong-quan" class="mobile-link block px-3 py-3 rounded-lg hover:bg-white/10 text-sm font-medium">Tương quan lực lượng</a>
+            <a href="#ban-do" class="mobile-link block px-3 py-3 rounded-lg hover:bg-white/10 text-sm font-medium">Bản đồ chiến thuật</a>
+            <a href="#dien-bien" class="mobile-link block px-3 py-3 rounded-lg hover:bg-white/10 text-sm font-medium">Diễn biến 3 đợt tiến công</a>
+            <a href="#tu-lieu-anh" class="mobile-link block px-3 py-3 rounded-lg hover:bg-white/10 text-sm font-medium">Phòng trưng bày ảnh</a>
+            <a href="#trac-nghiem" class="mobile-link block px-3 py-3 rounded-lg bg-crimson-700 text-center text-sm font-semibold mt-2">Kiểm tra kiến thức</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION (TRANG BÌA CHUYÊN ĐỀ) ==================== -->
+    <section id="top" class="relative bg-olive-900 text-white overflow-hidden">
+        <!-- Họa tiết nền địa hình đồng mức tinh tế -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E5D3B3" stroke-width="0.6"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Cột nội dung giới thiệu -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-crimson-800/80 border border-crimson-600/60 text-amber-100 text-xs sm:text-sm font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+                        <span>13/03/1954 – 07/05/1954 • 56 NGÀY ĐÊM LỊCH SỬ</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-amber-50">
+                        Chiến Dịch Điện Biên Phủ 1954
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                        <em>"Khoét núi, ngủ hầm, mưa dầm, cơm vắt — Lừng lẫy năm châu, chấn động địa cầu."</em><br>
+                        Khám phá diễn biến chi tiết 3 đợt tiến công, hệ thống số liệu quân sự chuẩn xác và nghệ thuật chiến tranh nhân dân đỉnh cao qua bản đồ tương tác.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#ban-do" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white font-semibold shadow-lg transition transform hover:-translate-y-0.5">
+                            <span>Khám phá bản đồ tác chiến</span>
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        </a>
+                        <a href="#dien-bien" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium border border-white/20 transition">
+                            Xem diễn biến 3 đợt
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cột hình ảnh biểu tượng lịch sử -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border-2 border-bronze-500/50 bg-olive-800">
+                        <img 
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Victory_in_Battle_of_Dien_Bien_Phu.jpg?width=800"
+                            alt="Chiến sĩ phất cao lá cờ Quyết chiến Quyết thắng trên nóc hầm tướng De Castries ngày 7/5/1954"
+                            class="w-full h-64 sm:h-80 object-cover archival-photo cursor-pointer"
+                            onclick="openLightbox(this.src, 'Lá cờ Quyết chiến Quyết thắng tung bay trên nóc hầm tướng De Castries chiều 7/5/1954 (Ảnh tư liệu: Triệu Đại).')"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x520/2A3B2C/FAF7F2?text=Co+Quyet+Chien+Quyet+Thang+7/5/1954';"
+                        />
+                        <div class="p-4 bg-gradient-to-t from-black/90 via-black/75 to-transparent absolute bottom-0 inset-x-0">
+                            <p class="text-xs sm:text-sm text-amber-100 font-medium">
+                                <span class="text-yellow-400 font-bold">17h30 ngày 7/5/1954:</span> Lá cờ "Quyết chiến Quyết thắng" tung bay trên nóc hầm chỉ huy Tập đoàn cứ điểm Điện Biên Phủ.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dải chỉ số lịch sử nổi bật (KPI Cards) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/15">
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 font-serif">56</div>
+                    <div class="text-xs sm:text-sm font-semibold text-white mt-1">Ngày đêm liên tục</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Từ 13/3 đến 7/5/1954</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 font-serif">49</div>
+                    <div class="text-xs sm:text-sm font-semibold text-white mt-1">Cứ điểm bị tiêu diệt</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Chia làm 3 phân khu kiên cố</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 font-serif">16.200</div>
+                    <div class="text-xs sm:text-sm font-semibold text-white mt-1">Quân địch bị loại</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Gồm 1 Thiếu tướng & 16 Đại tá/Trung tá</div>
+                </div>
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 sm:p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-yellow-400 font-serif">62</div>
+                    <div class="text-xs sm:text-sm font-semibold text-white mt-1">Máy bay bị bắn rơi</div>
+                    <div class="text-xs text-slate-300 mt-0.5">Phá hủy toàn bộ cầu hàng không Pháp</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 1: BỐI CẢNH & TƯƠNG QUAN LỰC LƯỢNG ==================== -->
+    <section id="tuong-quan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-crimson-700 bg-crimson-700/10 px-3 py-1 rounded-full">Phần 1 • Phân tích số liệu</span>
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-olive-900 mt-3">Tương Quan Lực Lượng Hai Bên</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                Pháp xây dựng Điện Biên Phủ thành "Pháo đài bất khả xâm phạm" giữa lòng chảo Mường Thanh (dài 18 km, rộng 6–8 km). Để giành thắng lợi, Việt Nam đã huy động sức mạnh tổng lực của chiến tranh nhân dân.
+            </p>
+        </div>
+
+        <!-- Bảng so sánh trực quan 2 cột -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Thẻ Việt Nam -->
+            <div class="bg-white rounded-2xl shadow-md border-t-4 border-crimson-700 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-crimson-700">Chủ lực & Toàn dân</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-1">Quân đội Nhân dân Việt Nam</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-crimson-700 text-yellow-400 flex items-center justify-center font-bold text-xl shadow">★</div>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <div class="flex justify-between items-center py-2 border-b border-slate-100">
+                            <span class="text-slate-500">Tổng chỉ huy</span>
+                            <span class="font-bold text-slate-900 text-right">Đại tướng Võ Nguyên Giáp</span>
+                        </div>
+                        <div class="py-2 border-b border-slate-100">
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-slate-500">Lực lượng tham chiến</span>
+                                <span class="font-bold text-crimson-700">~55.000 bộ đội chủ lực</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-crimson-700 h-2.5 rounded-full" style="width: 100%"></div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1.5">4 Đại đoàn bộ binh (308, 312, 316, Trung đoàn 57/304) & Đại đoàn công pháo 351.</p>
+                        </div>
+                        <div class="flex justify-between items-start py-2 border-b border-slate-100 gap-4">
+                            <span class="text-slate-500 shrink-0">Hậu cần nhân dân</span>
+                            <span class="font-semibold text-slate-800 text-right">261.451 dân công • 20.991 xe đạp thồ • &gt;25.000 tấn lương thực, vũ khí</span>
+                        </div>
+                        <div class="flex justify-between items-start py-2 gap-4">
+                            <span class="text-slate-500 shrink-0">Công sự tấn công</span>
+                            <span class="font-semibold text-slate-800 text-right">Hơn 200 km giao thông hào vây lấn bao quanh và chia cắt lòng chảo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200/80 text-xs sm:text-sm text-amber-950">
+                    <strong>Kỷ lục hậu cần:</strong> Xe đạp thồ của dân công Ma Văn Thắng (Phú Thọ) chở tới <strong>352 kg</strong> vượt đèo dốc núi Tây Bắc.
+                </div>
+            </div>
+
+            <!-- Thẻ Quân đội Pháp -->
+            <div class="bg-white rounded-2xl shadow-md border-t-4 border-slate-700 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Tập đoàn cứ điểm Nava</span>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-1">Quân đội Viễn chinh Pháp</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 text-white flex items-center justify-center font-bold text-sm shadow">FR</div>
+                    </div>
+
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <div class="flex justify-between items-center py-2 border-b border-slate-100">
+                            <span class="text-slate-500">Tổng chỉ huy</span>
+                            <span class="font-bold text-slate-900 text-right">Thiếu tướng Christian de Castries</span>
+                        </div>
+                        <div class="py-2 border-b border-slate-100">
+                            <div class="flex justify-between mb-1.5">
+                                <span class="text-slate-500">Quân số tinh nhuệ</span>
+                                <span class="font-bold text-slate-800">16.200 quân (gồm tăng viện)</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div class="bg-slate-700 h-2.5 rounded-full" style="width: 30%"></div>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1.5">17 tiểu đoàn bộ binh & dù, 3 tiểu đoàn pháo, 1 đại đội xe tăng (10 chiếc M24 Chaffee).</p>
+                        </div>
+                        <div class="flex justify-between items-start py-2 border-b border-slate-100 gap-4">
+                            <span class="text-slate-500 shrink-0">Hậu cần & Tiếp tế</span>
+                            <span class="font-semibold text-slate-800 text-right">Phụ thuộc hoàn toàn vào cầu hàng không (2 sân bay Mường Thanh & Hồng Cúm)</span>
+                        </div>
+                        <div class="flex justify-between items-start py-2 gap-4">
+                            <span class="text-slate-500 shrink-0">Hệ thống phòng ngự</span>
+                            <span class="font-semibold text-slate-800 text-right">49 cứ điểm chia thành 3 phân khu (Bắc, Trung tâm, Nam)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-700">
+                    <strong>Điểm yếu chí tử:</strong> Nằm gọn trong thung lũng trũng, mọi tiếp tế bị tê liệt khi pháo cao xạ và chiến hào Việt Nam khống chế sân bay.
+                </div>
+            </div>
+        </div>
+
+        <!-- Hộp nhấn mạnh sư phạm: Quyết định ngày 26/1/1954 -->
+        <div class="mt-8 bg-olive-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-bronze-500/40">
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-5">
+                <div class="w-14 h-14 rounded-2xl bg-bronze-500/20 border border-bronze-500 flex items-center justify-center shrink-0 text-yellow-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                </div>
+                <div class="flex-1">
+                    <span class="text-xs font-bold uppercase tracking-widest text-yellow-400">Bước ngoặt chiến lược • 26/01/1954</span>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold mt-1">Chuyển từ "Đánh nhanh, thắng nhanh" sang "Đánh chắc, tiến chắc"</h3>
+                    <p class="text-slate-200 text-sm sm:text-base mt-2 leading-relaxed">
+                        Nhận thấy địch đã tăng cường lực lượng và xây dựng tập đoàn cứ điểm quá kiên cố, Đại tướng Võ Nguyên Giáp đã đưa ra <em>"quyết định khó khăn nhất trong cuộc đời cầm quân"</em>: hoãn giờ nổ súng, lệnh kéo pháo 105mm ra khỏi trận địa, chuyển sang thế trận <strong>vây lấn từng bước</strong> để bảo toàn lực lượng và đảm bảo chắc thắng 100%.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 2: BẢN ĐỒ CHIẾN THUẬT TƯƠNG TÁC ==================== -->
+    <section id="ban-do" class="bg-stone-200/60 border-y border-stone-300/80 py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="text-xs font-bold uppercase tracking-widest text-olive-800 bg-olive-800/10 px-3 py-1 rounded-full">Phần 2 • Trực quan hóa địa hình</span>
+                <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-olive-900 mt-3">Bản Đồ Chiến Thuật Lòng Chảo Mường Thanh</h2>
+                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                    Chọn từng giai đoạn bên dưới hoặc <strong>chạm trực tiếp vào các cứ điểm</strong> trên bản đồ để xem diễn biến và số liệu cụ thể.
+                </p>
+            </div>
+
+            <!-- Thanh chọn giai đoạn trên bản đồ -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" role="tablist">
+                <button onclick="setMapPhase(0)" id="map-btn-0" class="map-phase-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm bg-olive-900 text-white">
+                    Toàn cảnh (Trước 13/3)
+                </button>
+                <button onclick="setMapPhase(1)" id="map-btn-1" class="map-phase-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm bg-white text-slate-700 hover:bg-stone-100 border border-stone-300">
+                    Đợt 1 (13/3 – 17/3)
+                </button>
+                <button onclick="setMapPhase(2)" id="map-btn-2" class="map-phase-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm bg-white text-slate-700 hover:bg-stone-100 border border-stone-300">
+                    Đợt 2 (30/3 – 26/4)
+                </button>
+                <button onclick="setMapPhase(3)" id="map-btn-3" class="map-phase-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm bg-white text-slate-700 hover:bg-stone-100 border border-stone-300">
+                    Đợt 3 (1/5 – 7/5)
+                </button>
+            </div>
+
+            <!-- Lưới Bản đồ SVG + Bảng thông tin cứ điểm -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Khung Bản đồ SVG tương tác -->
+                <div class="lg:col-span-7 bg-[#EFE9DC] rounded-2xl shadow-lg border-2 border-bronze-500/40 p-3 sm:p-4 relative overflow-hidden">
+                    <!-- Chú giải bản đồ -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-700 mb-2 px-2">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <span class="inline-flex items-center"><span class="w-3 h-3 rounded-full bg-slate-700 mr-1.5 inline-block"></span>Cứ điểm Pháp</span>
+                            <span class="inline-flex items-center"><span class="w-3 h-3 rounded-full bg-crimson-700 mr-1.5 inline-block"></span>Ta đã làm chủ</span>
+                            <span class="inline-flex items-center"><span class="w-4 border-t-2 border-dashed border-crimson-700 mr-1.5 inline-block"></span>Hào vây lấn (&gt;200km)</span>
+                            <span id="legend-forest" class="inline-flex items-center"><span class="w-3 h-3 rounded-sm bg-[#1B4332] mr-1.5 inline-block border border-[#0F2E1D]"></span>Rừng núi Tây Bắc</span>
+                        </div>
+                        <span class="font-bold text-olive-900">Bắc ↑</span>
+                    </div>
+
+                    <!-- Sơ đồ SVG lòng chảo Điện Biên Phủ -->
+                    <svg id="tactical-map-svg" viewBox="0 0 600 460" class="w-full h-auto rounded-xl bg-[#E7DEC8] border border-stone-400/50 select-none transition-colors duration-500" aria-label="Bản đồ chiến dịch Điện Biên Phủ 1954">
+                        <defs>
+                            <!-- Gradient màu rừng núi xanh đậm cho tab Toàn cảnh -->
+                            <radialGradient id="forestBgGrad" cx="50%" cy="50%" r="68%">
+                                <stop offset="48%" stop-color="#2D5A3F"/>
+                                <stop offset="80%" stop-color="#1B4332"/>
+                                <stop offset="100%" stop-color="#0F291E"/>
+                            </radialGradient>
+                            <!-- Biểu tượng cụm cây rừng xanh đậm -->
+                            <g id="forest-tree">
+                                <polygon points="0,-12 -7,2 7,2" fill="#0D2818"/>
+                                <polygon points="0,-7 -9,7 9,7" fill="#143D29"/>
+                            </g>
+                        </defs>
+
+                        <!-- Lớp nền rừng xanh đậm (Hiển thị tại tab Toàn cảnh) -->
+                        <g id="svg-forest-layer" class="transition-opacity duration-500" opacity="1">
+                            <rect x="0" y="0" width="600" height="460" fill="url(#forestBgGrad)"/>
+                            <!-- Các dải đồi núi rừng rậm bao quanh lòng chảo -->
+                            <ellipse cx="300" cy="230" rx="285" ry="215" fill="#1B4332" opacity="0.55"/>
+                            <!-- Cụm cây rừng Tây Bắc ở 4 góc và vành đai ngoài -->
+                            <use href="#forest-tree" x="42" y="78" transform="scale(1.1)"/>
+                            <use href="#forest-tree" x="68" y="96"/>
+                            <use href="#forest-tree" x="95" y="65" transform="scale(0.95)"/>
+                            <use href="#forest-tree" x="48" y="148"/>
+                            <use href="#forest-tree" x="38" y="235" transform="scale(1.15)"/>
+                            <use href="#forest-tree" x="56" y="318"/>
+                            <use href="#forest-tree" x="82" y="382" transform="scale(1.1)"/>
+                            <use href="#forest-tree" x="125" y="410"/>
+                            <use href="#forest-tree" x="485" y="58" transform="scale(1.05)"/>
+                            <use href="#forest-tree" x="530" y="88" transform="scale(1.15)"/>
+                            <use href="#forest-tree" x="556" y="142"/>
+                            <use href="#forest-tree" x="548" y="220" transform="scale(1.1)"/>
+                            <use href="#forest-tree" x="560" y="302"/>
+                            <use href="#forest-tree" x="525" y="370" transform="scale(1.15)"/>
+                            <use href="#forest-tree" x="478" y="405"/>
+                            <use href="#forest-tree" x="160" y="48" transform="scale(0.9)"/>
+                            <use href="#forest-tree" x="428" y="48" transform="scale(0.95)"/>
+                        </g>
+
+                        <!-- Đường đồng mức núi bao quanh lòng chảo -->
+                        <ellipse id="svg-outer-ring" cx="300" cy="230" rx="275" ry="205" fill="none" stroke="#52B788" stroke-width="2" stroke-dasharray="6 4"/>
+                        <ellipse id="svg-valley" cx="300" cy="230" rx="225" ry="165" fill="#DCEBD9" stroke="#2D6A4F" stroke-width="2"/>
+                        <text id="svg-mountain-label" x="36" y="36" fill="#D8F3DC" font-size="11" font-weight="bold">DÃY NÚI RỪNG TÂY BẮC (PHÁO 105MM TA)</text>
+                        <text id="svg-valley-label" x="415" y="442" fill="#D8F3DC" font-size="11" font-weight="bold">CÁNH ĐỒNG MƯỜNG THANH</text>
+
+                        <!-- Sông Nậm Rốm chảy xuyên lòng chảo -->
+                        <path d="M 285 20 Q 260 120 295 220 T 275 440" fill="none" stroke="#60A5FA" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+                        <text x="230" y="340" fill="#2563EB" font-size="10" font-weight="600" transform="rotate(-82 230 340)">Sông Nậm Rốm</text>
+
+                        <!-- Ranh giới 3 Phân khu -->
+                        <rect x="195" y="38" width="190" height="82" rx="14" fill="#334155" fill-opacity="0.06" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3"/>
+                        <text x="205" y="54" fill="#475569" font-size="10" font-weight="bold">PHÂN KHU BẮC</text>
+
+                        <rect x="135" y="135" width="335" height="190" rx="18" fill="#334155" fill-opacity="0.07" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4 3"/>
+                        <text x="148" y="152" fill="#475569" font-size="10" font-weight="bold">PHÂN KHU TRUNG TÂM</text>
+
+                        <rect x="205" y="348" width="180" height="80" rx="14" fill="#334155" fill-opacity="0.06" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3"/>
+                        <text x="216" y="364" fill="#475569" font-size="10" font-weight="bold">PHÂN KHU NAM</text>
+
+                        <!-- Đường băng Sân bay Mường Thanh -->
+                        <rect x="218" y="172" width="18" height="72" rx="3" fill="#94A3B8" stroke="#475569" stroke-width="1" transform="rotate(-10 227 208)"/>
+                        <text x="150" y="198" fill="#334155" font-size="9" font-weight="700">Sân bay</text>
+                        <text x="142" y="210" fill="#334155" font-size="9" font-weight="700">Mường Thanh</text>
+
+                        <!-- Hệ thống chiến hào vây lấn (Hiển thị rõ từ Đợt 2 & Đợt 3) -->
+                        <g id="svg-trenches" class="trench-line" opacity="0.15">
+                            <!-- Hào cắt ngang sân bay Mường Thanh -->
+                            <path d="M 105 185 L 185 205 L 255 212 L 295 225" fill="none" stroke="#B91C1C" stroke-width="3"/>
+                            <!-- Hào vây siết từ phía Đông -->
+                            <path d="M 480 140 L 430 185 L 385 230 L 335 245" fill="none" stroke="#B91C1C" stroke-width="3"/>
+                            <!-- Hào bao vây phía Bắc xuống -->
+                            <path d="M 290 85 L 280 155 L 270 215" fill="none" stroke="#B91C1C" stroke-width="2.5"/>
+                        </g>
+
+                        <!-- CÁC CỨ ĐIỂM TƯƠNG TÁC (NODES) -->
+                        <!-- 1. Độc Lập -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('doclap')" data-id="doclap">
+                            <circle id="ring-doclap" cx="290" cy="78" r="14" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-doclap" cx="290" cy="78" r="11" fill="#334155" stroke="#fff" stroke-width="2"/>
+                            <text x="290" y="82" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">ĐL</text>
+                            <text x="307" y="82" fill="#1E293B" font-size="11" font-weight="bold">Độc Lập</text>
+                        </g>
+
+                        <!-- 2. Bản Kéo -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('bankeo')" data-id="bankeo">
+                            <circle id="ring-bankeo" cx="230" cy="100" r="13" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-bankeo" cx="230" cy="100" r="10" fill="#334155" stroke="#fff" stroke-width="2"/>
+                            <text x="230" y="103" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">BK</text>
+                            <text x="172" y="104" fill="#1E293B" font-size="11" font-weight="bold">Bản Kéo</text>
+                        </g>
+
+                        <!-- 3. Him Lam -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('himlam')" data-id="himlam">
+                            <circle id="ring-himlam" cx="430" cy="162" r="15" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-himlam" cx="430" cy="162" r="12" fill="#334155" stroke="#fff" stroke-width="2"/>
+                            <text x="430" y="166" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">HL</text>
+                            <text x="447" y="166" fill="#1E293B" font-size="11" font-weight="bold">Him Lam</text>
+                        </g>
+
+                        <!-- 4. Cụm đồi C1, D1, E1 -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('c1d1e1')" data-id="c1d1e1">
+                            <circle id="ring-c1d1e1" cx="380" cy="212" r="15" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-c1d1e1" cx="380" cy="212" r="12" fill="#334155" stroke="#fff" stroke-width="2"/>
+                            <text x="380" y="216" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">C-D</text>
+                            <text x="396" y="216" fill="#1E293B" font-size="11" font-weight="bold">Đồi C1, D1, E1</text>
+                        </g>
+
+                        <!-- 5. Đồi A1 (Trọng điểm quyết chiến) -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('a1')" data-id="a1">
+                            <circle id="ring-a1" cx="362" cy="272" r="18" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-a1" cx="362" cy="272" r="14" fill="#334155" stroke="#FACC15" stroke-width="2.5"/>
+                            <text x="362" y="276" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">A1</text>
+                            <text x="382" y="276" fill="#7F1D1D" font-size="12" font-weight="900">Đồi A1</text>
+                        </g>
+
+                        <!-- 6. Sân bay Mường Thanh -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('sanbay')" data-id="sanbay">
+                            <circle id="ring-sanbay" cx="227" cy="210" r="14" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-sanbay" cx="227" cy="210" r="10" fill="#334155" stroke="#fff" stroke-width="2"/>
+                            <text x="227" y="214" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">✈</text>
+                        </g>
+
+                        <!-- 7. Hầm De Castries (Sở chỉ huy) -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('decastries')" data-id="decastries">
+                            <circle id="ring-decastries" cx="288" cy="252" r="19" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-decastries" cx="288" cy="252" r="15" fill="#1E293B" stroke="#FACC15" stroke-width="2.5"/>
+                            <text x="288" y="256" text-anchor="middle" fill="#FACC15" font-size="11" font-weight="bold">★</text>
+                            <text x="172" y="266" fill="#1E293B" font-size="11" font-weight="800">Hầm De Castries</text>
+                        </g>
+
+                        <!-- 8. Phân khu Nam: Hồng Cúm -->
+                        <g class="cursor-pointer map-node" onclick="selectStrongpoint('hongcum')" data-id="hongcum">
+                            <circle id="ring-hongcum" cx="295" cy="396" r="15" fill="#B91C1C" opacity="0"/>
+                            <circle id="dot-hongcum" cx="295" cy="396" r="12" fill="#334155" stroke="#fff" stroke-width="2"/>
+                            <text x="295" y="400" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">HC</text>
+                            <text x="313" y="400" fill="#1E293B" font-size="11" font-weight="bold">Hồng Cúm</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- Bảng chi tiết cứ điểm / giai đoạn -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-lg border border-stone-200 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                            <span id="detail-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-olive-900 text-amber-100">Tổng quan mặt trận</span>
+                            <span id="detail-date" class="text-xs font-semibold text-slate-500">Trước 13/03/1954</span>
+                        </div>
+
+                        <h3 id="detail-title" class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mt-4">
+                            Tập đoàn cứ điểm Điện Biên Phủ
+                        </h3>
+
+                        <p id="detail-desc" class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                            Nằm giữa thung lũng Mường Thanh, được quân Pháp bố trí thành 49 cứ điểm liên hoàn chia làm 3 phân khu (Bắc, Trung tâm, Nam). Hãy chọn các nút giai đoạn phía trên hoặc bấm vào từng điểm trên bản đồ để khám phá diễn biến.
+                        </p>
+
+                        <!-- Khung số liệu nổi bật của cứ điểm -->
+                        <div id="detail-stats" class="grid grid-cols-2 gap-3 mt-5">
+                            <div class="bg-parchment rounded-xl p-3.5 border border-stone-200">
+                                <div class="text-xs text-slate-500">Quy mô lòng chảo</div>
+                                <div class="text-base font-bold text-olive-900 mt-0.5">18 km × 6–8 km</div>
+                            </div>
+                            <div class="bg-parchment rounded-xl p-3.5 border border-stone-200">
+                                <div class="text-xs text-slate-500">Tổng số cứ điểm</div>
+                                <div class="text-base font-bold text-crimson-700 mt-0.5">49 cứ điểm</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gợi ý nhân vật / sự kiện tiêu biểu -->
+                    <div id="detail-highlight" class="mt-6 p-4 rounded-xl bg-crimson-700/5 border-l-4 border-crimson-700 text-sm text-slate-700">
+                        <strong class="text-crimson-800 block mb-1">Góc nhìn sư phạm:</strong>
+                        Địa hình lòng chảo giúp Pháp dễ phòng thủ bằng xe tăng, nhưng lại khiến toàn bộ tập đoàn cứ điểm nằm gọn dưới tầm bắn của pháo binh Việt Nam bố trí trên các đỉnh núi xung quanh.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 3: DIỄN BIẾN CHI TIẾT 3 ĐỢT TIẾN CÔNG ==================== -->
+    <section id="dien-bien" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-crimson-700 bg-crimson-700/10 px-3 py-1 rounded-full">Phần 3 • Dòng thời gian lịch sử</span>
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-olive-900 mt-3">Diễn Biến Chi Tiết 3 Đợt Tiến Công</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                56 ngày đêm chiến đấu kiên cường được chia thành 3 đợt tiến công liên tiếp, từng bước siết chặt và tiêu diệt hoàn toàn tập đoàn cứ điểm mạnh nhất Đông Dương.
+            </p>
+        </div>
+
+        <div class="space-y-10">
+            <!-- ===== ĐỢT 1 ===== -->
+            <article class="bg-white rounded-2xl shadow-md border border-stone-200 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative bg-olive-900 min-h-[240px]">
+                        <img 
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Artillery_in_Dien_Bien_Phu.jpg?width=800"
+                            alt="Pháo binh Việt Nam nhả đạn xuống lòng chảo Điện Biên Phủ năm 1954"
+                            class="w-full h-full object-cover archival-photo cursor-pointer"
+                            onclick="openLightbox(this.src, 'Pháo binh Đại đoàn 351 đặt trong hầm kèo kiên cố trên sườn núi, bất ngờ nã đạn xuống Him Lam ngày 13/3/1954.')"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x540/2A3B2C/FAF7F2?text=Phao+Binh+Viet+Nam+Dot+1';"
+                        />
+                        <div class="absolute top-4 left-4 bg-crimson-700 text-white px-3.5 py-1.5 rounded-lg font-bold text-xs shadow">
+                            ĐỢT 1 • 13/03 – 17/03/1954 (5 NGÀY ĐÊM)
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-olive-900">Mở Toang Cửa Ngõ Phía Bắc và Đông Bắc</h3>
+                            <p class="text-sm text-slate-500 mt-1 font-medium">Mục tiêu: Tiêu diệt các cứ điểm vòng ngoài kiên cố nhất để uy hiếp Phân khu Trung tâm.</p>
+
+                            <ul class="mt-4 space-y-3 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>17h00 ngày 13/3:</strong> Pháo binh Việt Nam bất ngờ nã đạn dồn dập vào cứ điểm <strong>Him Lam</strong>. Sau hơn 6 giờ chiến đấu, ta làm chủ hoàn toàn Him Lam. Anh hùng <strong>Phan Đình Giót</strong> lấy thân mình lấp lỗ châu mai.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>Đêm 14 rạng sáng 15/3:</strong> Quân ta tiến công và tiêu diệt gọn cứ điểm <strong>Độc Lập</strong> — chốt chặn kiên cố phía Bắc.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>Ngày 17/3:</strong> Trước sức ép khủng khiếp, toàn bộ binh lính tại cứ điểm <strong>Bản Kéo</strong> ra hàng không cần nổ súng.</span>
+                                </li>
+                            </ul>
+
+                            <!-- Số liệu kết quả Đợt 1 -->
+                            <div class="flex flex-wrap gap-2 mt-5">
+                                <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold">Loại ~2.000 tên địch</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold">Xóa sổ Phân khu Bắc</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-crimson-700/10 text-crimson-800 text-xs font-bold">Trung tá pháo binh Pháp C. Piroth tự sát (15/3)</span>
+                            </div>
+                        </div>
+
+                        <!-- Câu hỏi tư duy sư phạm -->
+                        <div class="mt-6 pt-4 border-t border-slate-100">
+                            <button onclick="toggleAnswer('ans-1')" class="text-xs sm:text-sm font-semibold text-olive-800 hover:text-crimson-700 flex items-center gap-1.5 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Câu hỏi thảo luận: Vì sao chỉ huy pháo binh Pháp Charles Piroth lại tự sát? (Bấm xem gợi ý)</span>
+                            </button>
+                            <div id="ans-1" class="hidden mt-2 p-3.5 rounded-xl bg-stone-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <strong>Gợi ý phân tích:</strong> Piroth từng tự tin tuyên bố pháo binh Pháp sẽ nghiền nát pháo Việt Minh chỉ trong vài phút. Tuy nhiên, pháo 105mm của ta được bố trí bí mật trong hầm kèo kiên cố khoét sâu vào lòng núi, bắn thẳng cực kỳ chính xác khiến pháo Pháp hoàn toàn bị tê liệt và không thể phản pháo.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== ĐỢT 2 ===== -->
+            <article class="bg-white rounded-2xl shadow-md border border-stone-200 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative bg-olive-900 min-h-[240px] lg:order-2">
+                        <img 
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Vietminh_a_Dien_Bien_Phu.jpg?width=800"
+                            alt="Bộ đội Việt Nam chiến đấu trong hệ thống chiến hào vây lấn tại Điện Biên Phủ"
+                            class="w-full h-full object-cover archival-photo cursor-pointer"
+                            onclick="openLightbox(this.src, 'Bộ đội Việt Nam bám trụ trong hệ thống hơn 200 km giao thông hào vây lấn, siết chặt vòng vây Mường Thanh trong Đợt 2.')"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x540/2A3B2C/FAF7F2?text=Chien+Hao+Vay+Lan+Dot+2';"
+                        />
+                        <div class="absolute top-4 left-4 bg-crimson-700 text-white px-3.5 py-1.5 rounded-lg font-bold text-xs shadow">
+                            ĐỢT 2 • 30/03 – 26/04/1954 (28 NGÀY ĐÊM)
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between lg:order-1">
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-olive-900">Siết Chặt Vòng Vây – Cắt Đứt "Cuống Họng" Mường Thanh</h3>
+                            <p class="text-sm text-slate-500 mt-1 font-medium">Giai đoạn dài nhất, khốc liệt và giằng co từng tấc đất giữa hai bên.</p>
+
+                            <ul class="mt-4 space-y-3 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>Đêm 30/3:</strong> Ta đồng loạt tiến công dãy đồi phía Đông (<strong>C1, D1, E1, A1</strong>), nhanh chóng làm chủ C1, D1, E1.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>Giằng co quyết liệt tại Đồi A1 (Eliane 2):</strong> Đồi A1 là "cuống họng" bảo vệ Sở chỉ huy địch. Hai bên giành giật nhau từng đoạn hào; ta làm chủ 1/2 đồi, địch cố thủ 1/2 đồi bằng hầm ngầm kiên cố.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>Chiến thuật "Vây lấn" & Cắt đứt sân bay (22/4):</strong> Bộ đội đào hơn <strong>200 km giao thông hào</strong> cắt ngang đường băng sân bay Mường Thanh. Máy bay Pháp không thể hạ cánh, phải thả dù từ trên cao (<strong>hơn 1/3 hàng tiếp tế</strong> rơi vào trận địa ta).</span>
+                                </li>
+                            </ul>
+
+                            <div class="flex flex-wrap gap-2 mt-5">
+                                <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold">&gt;200 km giao thông hào</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold">Cắt đứt sân bay (22/4)</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-crimson-700/10 text-crimson-800 text-xs font-bold">Vùng chiếm đóng địch còn &lt;2 km</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100">
+                            <button onclick="toggleAnswer('ans-2')" class="text-xs sm:text-sm font-semibold text-olive-800 hover:text-crimson-700 flex items-center gap-1.5 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Câu hỏi thảo luận: Chiến thuật "đào hào vây lấn" có tác dụng quân sự gì? (Bấm xem gợi ý)</span>
+                            </button>
+                            <div id="ans-2" class="hidden mt-2 p-3.5 rounded-xl bg-stone-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <strong>Gợi ý phân tích:</strong> Hệ thống hào zích-zắc vừa giúp bộ đội ta tránh thương vong trước bom pháo địch, vừa vô hiệu hóa sức cơ động của xe tăng Pháp, đồng thời chia cắt các cứ điểm và bóp nghẹt hoàn toàn đường tiếp tế hàng không của tập đoàn cứ điểm.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ===== ĐỢT 3 ===== -->
+            <article class="bg-white rounded-2xl shadow-md border border-stone-200 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 relative bg-olive-900 min-h-[240px]">
+                        <img 
+                            src="https://commons.wikimedia.org/wiki/Special:FilePath/Dien_Bien_Phu_1954_French_prisoners.jpg?width=800"
+                            alt="Đoàn tù binh Pháp đầu hàng tại Điện Biên Phủ tháng 5/1954"
+                            class="w-full h-full object-cover archival-photo cursor-pointer"
+                            onclick="openLightbox(this.src, 'Hàng ngàn binh sĩ Pháp kéo cờ trắng đầu hàng, rời khỏi lòng chảo Mường Thanh chiều 7/5/1954.')"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x540/2A3B2C/FAF7F2?text=Tong+Cong+Kich+Toan+Thang+7/5/1954';"
+                        />
+                        <div class="absolute top-4 left-4 bg-crimson-700 text-white px-3.5 py-1.5 rounded-lg font-bold text-xs shadow">
+                            ĐỢT 3 • 01/05 – 07/05/1954 (7 NGÀY ĐÊM)
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-olive-900">Tổng Công Kích – Chiến Dịch Toàn Thắng</h3>
+                            <p class="text-sm text-slate-500 mt-1 font-medium">Mục tiêu: Đánh sập đồi A1, tổng công kích tiêu diệt toàn bộ Tập đoàn cứ điểm.</p>
+
+                            <ul class="mt-4 space-y-3 text-sm sm:text-base text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>20h30 ngày 6/5 (Khối bộc phá lịch sử tại Đồi A1):</strong> Sau 15 ngày đêm đào đường hầm bí mật dài 49m, công binh ta kích nổ <strong>960 kg thuốc nổ TNT</strong> (gần 1 tấn) ngay dưới hầm ngầm địch, làm hiệu lệnh tổng công kích. Rạng sáng 7/5 ta làm chủ hoàn toàn A1.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>15h00 ngày 7/5:</strong> Bộ Chỉ huy chiến dịch phát lệnh Tổng công kích trên toàn mặt trận. Quân địch mất tinh thần, kéo cờ trắng đầu hàng hàng loạt.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-crimson-700 mt-2 shrink-0"></span>
+                                    <span><strong>17h30 ngày 7/5:</strong> Tổ xung kích Đại đội trưởng <strong>Tạ Quốc Luật</strong> (Trung đoàn 209, Đại đoàn 312) bắt sống <strong>Thiếu tướng Christian de Castries</strong> cùng toàn bộ Bộ Tham mưu. Đêm 7/5, Phân khu Nam (Hồng Cúm) đầu hàng, chiến dịch toàn thắng!</span>
+                                </li>
+                            </ul>
+
+                            <div class="flex flex-wrap gap-2 mt-5">
+                                <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 text-xs font-bold">960 kg bộc phá đồi A1</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-crimson-700 text-white text-xs font-bold">17h30 (7/5): Bắt sống De Castries</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold">Dẫn tới Hiệp định Giơnevơ (21/7/1954)</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100">
+                            <button onclick="toggleAnswer('ans-3')" class="text-xs sm:text-sm font-semibold text-olive-800 hover:text-crimson-700 flex items-center gap-1.5 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Ý nghĩa quốc tế: Vì sao chiến thắng này "chấn động địa cầu"? (Bấm xem gợi ý)</span>
+                            </button>
+                            <div id="ans-3" class="hidden mt-2 p-3.5 rounded-xl bg-stone-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <strong>Gợi ý phân tích:</strong> Đây là lần đầu tiên trong lịch sử hiện đại, quân đội của một nước thuộc địa nhỏ bé đánh bại đội quân viễn chinh nhà nghề của một cường quốc thực dân phương Tây ngay tại trận địa quyết chiến, báo hiệu sự sụp đổ của chủ nghĩa thực dân cũ trên toàn cầu.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 4: PHÒNG TRƯNG BÀY TƯ LIỆU ẢNH ==================== -->
+    <section id="tu-lieu-anh" class="bg-olive-900 text-white py-14 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-yellow-400">Phần 4 • Kho lưu trữ lịch sử</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">Phòng Trưng Bày Ảnh Tư Liệu 1954</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300">Bấm vào từng bức ảnh để phóng to và xem chú thích bảo tàng.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Ảnh 1 -->
+                <div class="group bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-bronze-500 transition cursor-pointer"
+                     onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Artillery_in_Dien_Bien_Phu.jpg?width=1000', 'Pháo 105mm của Quân đội Nhân dân Việt Nam bắn thẳng từ sườn núi vào Tập đoàn cứ điểm Điện Biên Phủ (1954).')">
+                    <div class="h-48 overflow-hidden bg-olive-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Artillery_in_Dien_Bien_Phu.jpg?width=600"
+                             alt="Pháo binh Việt Nam tại Điện Biên Phủ"
+                             class="w-full h-full object-cover archival-photo group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/2A3B2C/FAF7F2?text=Phao+Binh+1954';">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-bold text-yellow-400 uppercase">Tháng 3/1954</span>
+                        <h4 class="font-bold text-sm mt-1">Hỏa lực pháo binh 105mm</h4>
+                        <p class="text-xs text-slate-300 mt-1 line-clamp-2">Đưa pháo lên đỉnh núi bằng sức người và hầm kèo kiên cố.</p>
+                    </div>
+                </div>
+
+                <!-- Ảnh 2 -->
+                <div class="group bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-bronze-500 transition cursor-pointer"
+                     onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Vietminh_a_Dien_Bien_Phu.jpg?width=1000', 'Các chiến sĩ bộ đội Việt Nam kiên cường bám trụ trong hệ thống hơn 200 km giao thông hào vây lấn (Tháng 4/1954).')">
+                    <div class="h-48 overflow-hidden bg-olive-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vietminh_a_Dien_Bien_Phu.jpg?width=600"
+                             alt="Bộ đội Việt Nam trong chiến hào"
+                             class="w-full h-full object-cover archival-photo group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/2A3B2C/FAF7F2?text=Chien+Si+Trong+Hao';">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-bold text-yellow-400 uppercase">Tháng 4/1954</span>
+                        <h4 class="font-bold text-sm mt-1">Khoét núi, ngủ hầm, mưa dầm</h4>
+                        <p class="text-xs text-slate-300 mt-1 line-clamp-2">Hệ thống chiến hào vây lấn cắt ngang sân bay Mường Thanh.</p>
+                    </div>
+                </div>
+
+                <!-- Ảnh 3 -->
+                <div class="group bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-bronze-500 transition cursor-pointer"
+                     onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Victory_in_Battle_of_Dien_Bien_Phu.jpg?width=1000', 'Khoảnh khắc lịch sử 17h30 ngày 7/5/1954: Các chiến sĩ phất cao lá cờ Quyết chiến Quyết thắng trên nóc hầm tướng De Castries.')">
+                    <div class="h-48 overflow-hidden bg-olive-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Victory_in_Battle_of_Dien_Bien_Phu.jpg?width=600"
+                             alt="Cờ Quyết chiến Quyết thắng trên nóc hầm De Castries"
+                             class="w-full h-full object-cover archival-photo group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/7F1D1D/FAF7F2?text=Co+Tren+Noc+Ham+7/5/1954';">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-bold text-yellow-400 uppercase">17h30 • 7/5/1954</span>
+                        <h4 class="font-bold text-sm mt-1">Cờ trên nóc hầm De Castries</h4>
+                        <p class="text-xs text-slate-300 mt-1 line-clamp-2">Biểu tượng bất diệt của chiến thắng Điện Biên Phủ toàn thắng.</p>
+                    </div>
+                </div>
+
+                <!-- Ảnh 4 -->
+                <div class="group bg-white/5 rounded-2xl overflow-hidden border border-white/10 hover:border-bronze-500 transition cursor-pointer"
+                     onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Dien_Bien_Phu_1954_French_prisoners.jpg?width=1000', 'Đoàn tù binh Pháp sau khi đầu hàng tại Tập đoàn cứ điểm Điện Biên Phủ tháng 5/1954 (Tổng cộng 16.200 quân địch bị loại khỏi vòng chiến đấu).')">
+                    <div class="h-48 overflow-hidden bg-olive-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dien_Bien_Phu_1954_French_prisoners.jpg?width=600"
+                             alt="Tù binh Pháp rời lòng chảo Mường Thanh"
+                             class="w-full h-full object-cover archival-photo group-hover:scale-105"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/334155/FAF7F2?text=Tu+Binh+Phap+1954';">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-[11px] font-bold text-yellow-400 uppercase">Tháng 5/1954</span>
+                        <h4 class="font-bold text-sm mt-1">Sự sụp đổ của Kế hoạch Nava</h4>
+                        <p class="text-xs text-slate-300 mt-1 line-clamp-2">Toàn bộ Bộ Tham mưu và hàng ngàn binh sĩ Pháp ra hàng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PHẦN 5: TRẮC NGHIỆM KIỂM TRA KIẾN THỨC ==================== -->
+    <section id="trac-nghiem" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="text-center mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-crimson-700 bg-crimson-700/10 px-3 py-1 rounded-full">Phần 5 • Đánh giá năng lực</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-olive-900 mt-3">Thử Thách "Con Số Lịch Sử"</h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                Kiểm tra nhanh khả năng ghi nhớ các mốc thời gian, số liệu và chiến thuật cốt lõi của Chiến dịch Điện Biên Phủ 1954.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-stone-200 p-6 sm:p-8">
+            <!-- Thanh tiến trình & điểm số -->
+            <div class="flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-500 mb-3">
+                <span id="quiz-progress-text">Câu 1 / 16</span>
+                <span id="quiz-score-text" class="text-olive-800">Điểm: 0</span>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2 mb-6 overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-crimson-700 h-2 rounded-full transition-all duration-300" style="width: 6.25%"></div>
+            </div>
+            <div class="w-full bg-stone-200 rounded-full h-2 mb-6 overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-crimson-700 h-2 rounded-full transition-all duration-300" style="width: 16.6%"></div>
+            </div>
+
+            <!-- Vùng câu hỏi -->
+            <div id="quiz-container">
+                <h3 id="quiz-question" class="font-serif text-lg sm:text-xl font-bold text-slate-900 mb-5"></h3>
+                <div id="quiz-options" class="space-y-3"></div>
+                <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm leading-relaxed"></div>
+                <div class="mt-6 flex justify-end">
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-olive-900 hover:bg-olive-800 text-white font-semibold text-sm transition shadow">
+                        Câu tiếp theo →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Màn hình kết quả -->
+            <div id="quiz-result" class="hidden text-center py-6">
+                <div class="w-16 h-16 rounded-full bg-amber-100 text-bronze-600 flex items-center justify-center mx-auto text-3xl mb-4">★</div>
+                <h3 class="font-serif text-2xl font-bold text-olive-900">Hoàn Thành Bài Kiểm Tra!</h3>
+                <p id="quiz-final-score" class="text-lg font-bold text-crimson-700 mt-2"></p>
+                <p id="quiz-final-msg" class="text-slate-600 text-sm sm:text-base mt-2 max-w-md mx-auto"></p>
+                <button onclick="restartQuiz()" class="mt-6 px-6 py-3 rounded-xl bg-crimson-700 hover:bg-crimson-600 text-white font-semibold text-sm shadow transition">
+                    Làm lại bài kiểm tra
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-olive-900 text-slate-300 border-t border-bronze-500/30 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+            <p class="font-serif text-amber-100 font-bold text-base sm:text-lg">
+                "Chín năm làm một Điện Biên / Nên vành hoa đỏ, nên thiên sử vàng"
+            </p>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
+                Học liệu số tương tác phục vụ giảng dạy và nghiên cứu Lịch sử Việt Nam. Nguồn số liệu tổng hợp từ tư liệu lịch sử chính thống về Chiến dịch Điện Biên Phủ (13/3/1954 – 7/5/1954).
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PHÓNG TO ẢNH (LIGHTBOX) ==================== -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full bg-olive-900 rounded-2xl overflow-hidden border border-bronze-500/50 shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" aria-label="Đóng ảnh" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-crimson-700 text-white flex items-center justify-center transition">
+                ✕
+            </button>
+            <img id="lightbox-img" src="" alt="Ảnh tư liệu phóng to" class="w-full max-h-[72vh] object-contain bg-black">
+            <div class="p-4 sm:p-5 bg-olive-900 border-t border-white/10">
+                <p id="lightbox-caption" class="text-sm sm:text-base text-amber-100 font-medium"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MÃ JAVASCRIPT XỬ LÝ TƯƠNG TÁC ==================== -->
+    <script>
+        /* ---------- 1. ĐIỀU KHIỂN MENU DI ĐỘNG ---------- */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        /* ---------- 2. MỞ / ĐÓNG GỢI Ý CÂU HỎI SƯ PHẠM ---------- */
+        function toggleAnswer(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        /* ---------- 3. MODAL PHÓNG TO ẢNH TƯ LIỆU ---------- */
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            img.src = src;
+            cap.textContent = caption;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        /* ---------- 4. DỮ LIỆU & LOGIC BẢN ĐỒ CHIẾN THUẬT TƯƠNG TÁC ---------- */
+        const strongpointsData = {
+            himlam: {
+                badge: 'Đợt 1 • Cửa ngõ Đông Bắc',
+                date: '13/03/1954',
+                title: 'Cứ điểm Him Lam (Béatrice)',
+                desc: 'Trận mở màn lịch sử lúc 17h00 ngày 13/3/1954. Pháo binh Việt Nam bất ngờ giáng đòn sấm sét, sau hơn 6 giờ chiến đấu Đại đoàn 312 làm chủ hoàn toàn cánh cửa thép phía Đông Bắc.',
+                stat1Label: 'Thời gian tiêu diệt', stat1Val: 'Hơn 6 giờ',
+                stat2Label: 'Đơn vị chủ công', stat2Val: 'Đại đoàn 312',
+                highlight: 'Tấm gương anh hùng Phan Đình Giót lấy thân mình lấp lỗ châu mai, mở đường cho đồng đội xung phong.'
+            },
+            doclap: {
+                badge: 'Đợt 1 • Phân khu Bắc',
+                date: '14/03 – 15/03/1954',
+                title: 'Cứ điểm Độc Lập (Gabrielle)',
+                desc: 'Chốt chặn kiên cố nhất án ngữ phía Bắc sân bay Mường Thanh. Đêm 14 rạng sáng 15/3, Đại đoàn 308 và 312 hiệp đồng tiêu diệt hoàn toàn cứ điểm, đánh lui quân Pháp phản kích bằng xe tăng.',
+                stat1Label: 'Tổn thất của địch', stat1Val: '1 tiểu đoàn Bắc Phi',
+                stat2Label: 'Tác động tâm lý', stat2Val: 'C. Piroth tự sát (15/3)',
+                highlight: 'Sự sụp đổ của Him Lam và Độc Lập làm phá sản hoàn toàn thế trận phòng ngự vòng ngoài của tướng Pháp.'
+            },
+            bankeo: {
+                badge: 'Đợt 1 • Phân khu Bắc',
+                date: '17/03/1954',
+                title: 'Cứ điểm Bản Kéo (Anne-Marie)',
+                desc: 'Bị cô lập hoàn toàn sau khi Độc Lập thất thủ, kết hợp công tác địch vận sắc bén của quân ta, toàn bộ binh lính tại Bản Kéo đã kéo cờ trắng ra hàng ngày 17/3 mà không cần nổ súng.',
+                stat1Label: 'Kết quả', stat1Val: 'Đầu hàng toàn bộ',
+                stat2Label: 'Ý nghĩa', stat2Val: 'Xóa sổ Phân khu Bắc',
+                highlight: 'Khép lại Đợt 1 đại thắng: loại ~2.000 quân địch, mở toang đường tiến vào Phân khu Trung tâm.'
+            },
+            c1d1e1: {
+                badge: 'Đợt 2 • Dãy đồi phía Đông',
+                date: '30/03/1954',
+                title: 'Cụm đồi C1, D1, E1 (Eliane – Dominique)',
+                desc: 'Các cao điểm then chốt che chở trực tiếp cho Sở chỉ huy Mường Thanh. Đêm 30/3, quân ta nhanh chóng đánh chiếm D1, E1 và giành giật quyết liệt từng mét hào trên đồi C1.',
+                stat1Label: 'Thời điểm nổ súng', stat1Val: 'Đêm 30/03/1954',
+                stat2Label: 'Vị trí chiến lược', stat2Val: 'Khống chế lòng chảo',
+                highlight: 'Chiếm được dãy đồi phía Đông giúp hỏa lực ta bắn thẳng xuống khu trung tâm và sân bay của địch.'
+            },
+            sanbay: {
+                badge: 'Đợt 2 • Yết hầu tiếp tế',
+                date: '22/04/1954',
+                title: 'Sân bay Mường Thanh',
+                desc: 'Huyết mạch sống còn duy nhất nối Điện Biên Phủ với Hà Nội. Bằng chiến thuật đào hơn 200 km giao thông hào vây lấn, ngày 22/4 ta cắt ngang đường băng, làm tê liệt hoàn toàn cầu hàng không Pháp.',
+                stat1Label: 'Chiều dài chiến hào', stat1Val: '> 200 km',
+                stat2Label: 'Dù tiếp tế rơi sang ta', stat2Val: 'Hơn 1/3 tổng lượng',
+                highlight: 'Không còn máy bay hạ cánh tiếp tế và chở thương binh, quân Pháp rơi vào cảnh tuyệt vọng.'
+            },
+            a1: {
+                badge: 'Đợt 2 & 3 • Trận quyết chiến',
+                date: '30/03 – 07/05/1954',
+                title: 'Đồi A1 (Eliane 2) – "Cuống họng" Điện Biên Phủ',
+                desc: 'Nơi diễn ra cuộc chiến đấu khốc liệt nhất suốt 38 ngày đêm. Lúc 20h30 ngày 6/5, công binh ta kích nổ khối bộc phá 960 kg TNT đào sâu trong lòng đồi, phá sập hầm ngầm địch và phát lệnh tổng công kích.',
+                stat1Label: 'Khối bộc phá lịch sử', stat1Val: '960 kg TNT (6/5)',
+                stat2Label: 'Chiều dài đường hầm', stat2Val: '49 mét (15 ngày đào)',
+                highlight: 'Mất Đồi A1 đồng nghĩa cánh cửa cuối cùng bảo vệ hầm De Castries đã bị mở toang.'
+            },
+            decastries: {
+                badge: 'Đợt 3 • Thời khắc toàn thắng',
+                date: '17h30 • 07/05/1954',
+                title: 'Hầm chỉ huy Tướng De Castries',
+                desc: '15h00 ngày 7/5 ta tổng công kích toàn mặt trận. Đến 17h30, tổ xung kích của Đại đội trưởng Tạ Quốc Luật tiến thẳng vào hầm ngầm, bắt sống Thiếu tướng Christian de Castries cùng 20 sĩ quan Bộ Tham mưu.',
+                stat1Label: 'Giờ lịch sử', stat1Val: '17h30 ngày 7/5/1954',
+                stat2Label: 'Đơn vị lập công', stat2Val: 'Đại đội 360 / E209 / F312',
+                highlight: 'Lá cờ "Quyết chiến Quyết thắng" tung bay trên nóc hầm, kết thúc 56 ngày đêm lịch sử.'
+            },
+            hongcum: {
+                badge: 'Đợt 3 • Phân khu Nam',
+                date: 'Đêm 07/05/1954',
+                title: 'Phân khu Nam – Cứ điểm Hồng Cúm (Isabelle)',
+                desc: 'Nằm cách Phân khu Trung tâm 7 km về phía Nam, có sân bay dự bị và trận địa pháo yểm trợ. Đêm 7/5, toàn bộ quân địch tại Hồng Cúm tìm đường tháo chạy sang Lào nhưng bị Trung đoàn 57 chặn đánh và bắt sống toàn bộ.',
+                stat1Label: 'Khoảng cách', stat1Val: '7 km phía Nam',
+                stat2Label: 'Kết quả', stat2Val: 'Bắt sống toàn bộ',
+                highlight: 'Trận chiến tại Hồng Cúm khép lại thắng lợi trọn vẹn của Chiến dịch Điện Biên Phủ.'
+            }
+        };
+
+        const phaseOverview = {
+            0: {
+                badge: 'Tổng quan mặt trận', date: 'Trước 13/03/1954',
+                title: 'Tập đoàn cứ điểm Điện Biên Phủ',
+                desc: 'Pháp tập trung 16.200 quân tinh nhuệ tại 49 cứ điểm chia làm 3 phân khu. Quân ta bố trí 4 Đại đoàn bộ binh và 1 Đại đoàn công pháo bao quanh lòng chảo theo phương châm "Đánh chắc, tiến chắc".',
+                stat1Label: 'Quy mô lòng chảo', stat1Val: '18 km × 6–8 km',
+                stat2Label: 'Tổng số cứ điểm', stat2Val: '49 cứ điểm',
+                highlight: 'Bấm trực tiếp vào từng cứ điểm trên bản đồ hoặc chuyển sang Đợt 1, 2, 3 để theo dõi sự thay đổi thế trận.',
+                captured: [], pulsing: [], trenchOpacity: '0.12'
+            },
+            1: {
+                badge: 'Đợt tiến công thứ nhất', date: '13/03 – 17/03/1954',
+                title: 'Đợt 1: Phá vỡ cửa ngõ Bắc & Đông Bắc',
+                desc: 'Trong 5 ngày đêm, quân ta tiêu diệt gọn 2 cứ điểm kiên cố Him Lam, Độc Lập và bức hàng Bản Kéo, xóa sổ hoàn toàn Phân khu Bắc, loại khỏi vòng chiến đấu khoảng 2.000 tên địch.',
+                stat1Label: 'Thời gian', stat1Val: '5 ngày đêm',
+                stat2Label: 'Cứ điểm bị xóa sổ', stat2Val: 'Him Lam, Độc Lập, Bản Kéo',
+                highlight: 'Chỉ huy pháo binh Pháp Charles Piroth tuyệt vọng tự sát đêm 15/3 vì bất lực trước pháo binh ta.',
+                captured: ['himlam', 'doclap', 'bankeo'], pulsing: ['himlam', 'doclap'], trenchOpacity: '0.35'
+            },
+            2: {
+                badge: 'Đợt tiến công thứ hai', date: '30/03 – 26/04/1954',
+                title: 'Đợt 2: Siết vòng vây, cắt đứt sân bay',
+                desc: '28 ngày đêm giằng co ác liệt trên dãy đồi phía Đông (A1, C1, D1, E1). Bộ đội ta đào hơn 200 km giao thông hào vây lấn, cắt ngang sân bay Mường Thanh ngày 22/4, cô lập hoàn toàn quân địch.',
+                stat1Label: 'Thời gian', stat1Val: '28 ngày đêm',
+                stat2Label: 'Chiến hào vây lấn', stat2Val: '> 200 km',
+                highlight: 'Diện tích chiếm đóng của Pháp bị thu hẹp còn chưa đầy 2 km bán kính; hơn 1/3 dù tiếp tế rơi vào tay ta.',
+                captured: ['himlam', 'doclap', 'bankeo', 'c1d1e1', 'sanbay'], pulsing: ['a1', 'sanbay'], trenchOpacity: '0.95'
+            },
+            3: {
+                badge: 'Đợt tiến công thứ ba', date: '01/05 – 07/05/1954',
+                title: 'Đợt 3: Tổng công kích – Toàn thắng!',
+                desc: '20h30 ngày 6/5 kích nổ khối bộc phá 960 kg trên Đồi A1. 15h00 ngày 7/5 tổng công kích toàn mặt trận; 17h30 bắt sống tướng De Castries tại Sở chỉ huy Mường Thanh. Đêm 7/5 giải phóng Hồng Cúm.',
+                stat1Label: 'Khối bộc phá A1', stat1Val: '960 kg TNT',
+                stat2Label: 'Tổng địch bị loại', stat2Val: '16.200 quân',
+                highlight: 'Chiến dịch toàn thắng sau 56 ngày đêm, buộc Pháp ký Hiệp định Giơnevơ (21/7/1954).',
+                captured: ['himlam', 'doclap', 'bankeo', 'c1d1e1', 'sanbay', 'a1', 'decastries', 'hongcum'], pulsing: ['a1', 'decastries'], trenchOpacity: '1'
+            }
+        };
+
+        const allNodeIds = ['himlam', 'doclap', 'bankeo', 'c1d1e1', 'sanbay', 'a1', 'decastries', 'hongcum'];
+
+        function updateDetailPanel(data) {
+            document.getElementById('detail-badge').textContent = data.badge;
+            document.getElementById('detail-date').textContent = data.date;
+            document.getElementById('detail-title').textContent = data.title;
+            document.getElementById('detail-desc').textContent = data.desc;
+            document.getElementById('detail-stats').innerHTML = `
+                <div class="bg-parchment rounded-xl p-3.5 border border-stone-200">
+                    <div class="text-xs text-slate-500">${data.stat1Label}</div>
+                    <div class="text-base font-bold text-olive-900 mt-0.5">${data.stat1Val}</div>
+                </div>
+                <div class="bg-parchment rounded-xl p-3.5 border border-stone-200">
+                    <div class="text-xs text-slate-500">${data.stat2Label}</div>
+                    <div class="text-base font-bold text-crimson-700 mt-0.5">${data.stat2Val}</div>
+                </div>
+            `;
+            document.getElementById('detail-highlight').innerHTML = `
+                <strong class="text-crimson-800 block mb-1">Điểm nhấn lịch sử:</strong>
+                ${data.highlight}
+            `;
+        }
+
+        function setMapPhase(phaseIdx) {
+            const phase = phaseOverview[phaseIdx];
+            // Cập nhật trạng thái nút bấm
+            document.querySelectorAll('.map-phase-btn').forEach((btn, idx) => {
+                if (idx === phaseIdx) {
+                    btn.className = 'map-phase-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm bg-olive-900 text-white';
+                } else {
+                    btn.className = 'map-phase-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition shadow-sm bg-white text-slate-700 hover:bg-stone-100 border border-stone-300';
+                }
+            });
+
+            // Cập nhật màu sắc cứ điểm & hiệu ứng mạch đập trên SVG
+            allNodeIds.forEach(id => {
+                const dot = document.getElementById('dot-' + id);
+                const ring = document.getElementById('ring-' + id);
+                if (phase.captured.includes(id)) {
+                    dot.setAttribute('fill', '#B91C1C');
+                } else {
+                    dot.setAttribute('fill', id === 'decastries' ? '#1E293B' : '#334155');
+                }
+                if (phase.pulsing.includes(id)) {
+                    ring.setAttribute('opacity', '0.75');
+                    ring.classList.add('pulse-node');
+                } else {
+                    ring.setAttribute('opacity', '0');
+                    ring.classList.remove('pulse-node');
+                }
+            });
+
+            // Độ đậm của hệ thống giao thông hào
+            document.getElementById('svg-trenches').setAttribute('opacity', phase.trenchOpacity);
+
+            // Chuyển đổi màu rừng núi xanh đậm riêng cho tab Toàn cảnh (phaseIdx === 0)
+            const forestLayer = document.getElementById('svg-forest-layer');
+            const outerRing = document.getElementById('svg-outer-ring');
+            const valley = document.getElementById('svg-valley');
+            const mountainLabel = document.getElementById('svg-mountain-label');
+            const valleyLabel = document.getElementById('svg-valley-label');
+            const legendForest = document.getElementById('legend-forest');
+
+            if (phaseIdx === 0) {
+                forestLayer.setAttribute('opacity', '1');
+                outerRing.setAttribute('stroke', '#52B788');
+                valley.setAttribute('fill', '#DCEBD9');
+                valley.setAttribute('stroke', '#2D6A4F');
+                mountainLabel.setAttribute('fill', '#D8F3DC');
+                valleyLabel.setAttribute('fill', '#D8F3DC');
+                legendForest.classList.remove('hidden');
+            } else {
+                forestLayer.setAttribute('opacity', '0');
+                outerRing.setAttribute('stroke', '#CBBFA5');
+                valley.setAttribute('fill', '#EFE8D5');
+                valley.setAttribute('stroke', '#D5C8AC');
+                mountainLabel.setAttribute('fill', '#7D725B');
+                valleyLabel.setAttribute('fill', '#7D725B');
+                legendForest.classList.add('hidden');
+            }
+
+            // Cập nhật bảng thông tin bên phải
+            updateDetailPanel(phase);
+        }
+
+        function selectStrongpoint(id) {
+            const data = strongpointsData[id];
+            if (!data) return;
+            updateDetailPanel(data);
+        }
+
+        /* ---------- 5. BỘ 16 CÂU HỎI TRẮC NGHIỆM "CON SỐ LỊCH SỬ" ---------- */
+        const quizData = [
+            {
+                q: 'Chiến dịch Điện Biên Phủ (13/3 – 7/5/1954) diễn ra liên tục trong bao nhiêu ngày đêm?',
+                options: ['45 ngày đêm', '56 ngày đêm', '60 ngày đêm', '72 ngày đêm'],
+                answer: 1,
+                explain: 'Chiến dịch diễn ra suốt 56 ngày đêm lịch sử từ 13/3/1954 đến 7/5/1954 qua 3 đợt tiến công.'
+            },
+            {
+                q: 'Ngày 26/1/1954, Đại tướng Võ Nguyên Giáp đã đưa ra quyết định lịch sử chuyển phương châm tác chiến từ "Đánh nhanh, thắng nhanh" sang phương châm nào?',
+                options: ['Đánh lâu dài, tự lực cánh sinh', 'Đánh chắc, tiến chắc', 'Đánh điểm, diệt viện', 'Vây điểm, đánh cắt'],
+                answer: 1,
+                explain: 'Chuyển sang "Đánh chắc, tiến chắc" giúp ta bảo toàn lực lượng, phát huy tối đa pháo binh và chiến thuật vây lấn để chắc thắng 100%.'
+            },
+            {
+                q: 'Cứ điểm nào là mục tiêu mở màn của Chiến dịch Điện Biên Phủ vào chiều 13/3/1954?',
+                options: ['Đồi A1', 'Độc Lập', 'Him Lam', 'Hồng Cúm'],
+                answer: 2,
+                explain: '17h00 ngày 13/3/1954, pháo binh ta nã đạn vào Him Lam (cửa ngõ Đông Bắc) và Đại đoàn 312 đã làm chủ hoàn toàn sau hơn 6 giờ chiến đấu.'
+            },
+            {
+                q: 'Anh hùng nào đã lấy thân mình lấp lỗ châu mai trong trận đánh mở màn tại cứ điểm Him Lam?',
+                options: ['Bế Văn Đàn', 'Phan Đình Giót', 'Tô Vĩnh Diện', 'La Văn Cầu'],
+                answer: 1,
+                explain: 'Anh hùng Phan Đình Giót đã dũng cảm lấy thân mình lấp lỗ châu mai hỏa điểm số 3 tại Him Lam ngày 13/3/1954, mở đường cho đồng đội xung phong.'
+            },
+            {
+                q: 'Lúc 20h30 ngày 6/5/1954, công binh Việt Nam đã kích nổ khối bộc phá nặng bao nhiêu kg ngay dưới lòng Đồi A1?',
+                options: ['500 kg TNT', '750 kg TNT', '960 kg TNT', '1.200 kg TNT'],
+                answer: 2,
+                explain: 'Sau 15 ngày đêm đào đường hầm bí mật dài 49m, ta kích nổ 960 kg thuốc nổ TNT làm hiệu lệnh tổng công kích trên toàn mặt trận.'
+            },
+            {
+                q: 'Ai là người chỉ huy tổ xung kích tiến vào Sở chỉ huy Mường Thanh bắt sống Thiếu tướng Christian de Castries lúc 17h30 ngày 7/5/1954?',
+                options: ['Đại đội trưởng Tạ Quốc Luật', 'Trung đoàn trưởng Lê Trọng Tấn', 'Đại đoàn trưởng Vương Thừa Vũ', 'Tiểu đoàn trưởng Dũng Chi'],
+                answer: 0,
+                explain: 'Tổ xung kích của Đại đội trưởng Tạ Quốc Luật (Đại đội 360, Trung đoàn 209, Đại đoàn 312) đã bắt sống tướng De Castries cùng toàn bộ Bộ Tham mưu.'
+            },
+            {
+                q: 'Tập đoàn cứ điểm Điện Biên Phủ của quân đội Pháp được xây dựng gồm bao nhiêu cứ điểm và chia làm mấy phân khu?',
+                options: ['36 cứ điểm – 2 phân khu', '49 cứ điểm – 3 phân khu', '54 cứ điểm – 4 phân khu', '62 cứ điểm – 3 phân khu'],
+                answer: 1,
+                explain: 'Pháp bố trí 49 cứ điểm liên hoàn kiên cố chia thành 3 phân khu: Phân khu Bắc, Phân khu Trung tâm và Phân khu Nam.'
+            },
+            {
+                q: 'Vì sao Trung tá Charles Piroth (Chỉ huy pháo binh Pháp tại Điện Biên Phủ) đã tự sát ngay trong hầm vào đêm 15/3/1954?',
+                options: ['Do hết đạn pháo dự trữ', 'Do bị thương nặng trong trận tập kích', 'Do bất lực hoàn toàn trước hỏa lực pháo binh Việt Nam đặt trên núi', 'Do mâu thuẫn với tướng De Castries'],
+                answer: 2,
+                explain: 'Piroth từng tuyên bố sẽ nghiền nát pháo Việt Minh trong vài phút, nhưng pháo 105mm của ta đặt trong hầm kèo kiên cố trên sườn núi bắn thẳng cực kỳ chính xác khiến pháo Pháp bị tê liệt.'
+            },
+            {
+                q: 'Trong Đợt 2, quân đội ta đã áp dụng chiến thuật sáng tạo nào để siết chặt vòng vây và vô hiệu hóa xe tăng, không quân Pháp?',
+                options: ['Đào hơn 200 km giao thông hào vây lấn', 'Đánh du kích phân tán nhỏ lẻ', 'Tập kích bằng kỵ binh ban đêm', 'Xây dựng đập ngăn sông Nậm Rốm'],
+                answer: 0,
+                explain: 'Hệ thống hơn 200 km giao thông hào zích-zắc giúp bộ đội tránh bom pháo, vô hiệu hóa xe tăng và cắt đôi tập đoàn cứ điểm địch.'
+            },
+            {
+                q: 'Sự kiện chiến thuật nào diễn ra ngày 22/4/1954 đã làm tê liệt hoàn toàn cầu hàng không tiếp tế của Pháp?',
+                options: ['Ta chiếm hoàn toàn Đồi A1', 'Chiến hào của ta cắt ngang đường băng sân bay Mường Thanh', 'Ta đánh sập cầu Mường Thanh', 'Toàn bộ không quân Pháp rút về Hà Nội'],
+                answer: 1,
+                explain: 'Ngày 22/4/1954, chiến hào vây lấn của ta cắt ngang sân bay Mường Thanh khiến máy bay Pháp không thể hạ cánh, buộc phải thả dù từ trên cao (hơn 1/3 rơi vào tay ta).'
+            },
+            {
+                q: 'Kỷ lục vận chuyển lương thực bằng xe đạp thồ vượt đèo dốc Tây Bắc đạt 352 kg/chuyến thuộc về dân công hỏa tuyến nào?',
+                options: ['Ông Cao Viết Bảo', 'Ông Ma Văn Thắng', 'Ông Trịnh Đình Bầm', 'Ông Nguyễn Văn Ty'],
+                answer: 1,
+                explain: 'Dân công hỏa tuyến Ma Văn Thắng (tỉnh Phú Thọ) đã cải tiến xe đạp thồ và lập kỷ lục chở tới 352 kg hàng hóa phục vụ tiền tuyến Điện Biên Phủ.'
+            },
+            {
+                q: 'Trong hệ thống phòng ngự của Tập đoàn cứ điểm Điện Biên Phủ, Đồi A1 (Eliane 2) được cả hai bên ví là gì?',
+                options: ['"Cánh cửa thép" phía Bắc', '"Cuống họng" của Tập đoàn cứ điểm', '"Lá chắn" bảo vệ sân bay Hồng Cúm', '"Pháo đài" phòng không trung tâm'],
+                answer: 1,
+                explain: 'Đồi A1 là cao điểm cuối cùng che chở trực tiếp cho Sở chỉ huy Mường Thanh nên được ví là "cuống họng" của Điện Biên Phủ, nơi diễn ra 38 ngày đêm giằng co ác liệt nhất.'
+            },
+            {
+                q: 'Trong suốt 56 ngày đêm của Chiến dịch Điện Biên Phủ, quân và dân ta đã bắn rơi và phá hủy bao nhiêu máy bay các loại của Pháp?',
+                options: ['38 máy bay', '49 máy bay', '62 máy bay', '85 máy bay'],
+                answer: 2,
+                explain: 'Pháo cao xạ và lưới lửa phòng không của ta đã bắn rơi và phá hủy tổng cộng 62 máy bay các loại của Pháp.'
+            },
+            {
+                q: 'Phân khu Nam của Tập đoàn cứ điểm Điện Biên Phủ có tên là gì và nằm cách Phân khu Trung tâm bao xa?',
+                options: ['Hồng Cúm – cách 7 km về phía Nam', 'Bản Kéo – cách 5 km về phía Nam', 'Him Lam – cách 3 km về phía Nam', 'Độc Lập – cách 10 km về phía Nam'],
+                answer: 0,
+                explain: 'Phân khu Nam (Hồng Cúm – Isabelle) nằm cách Phân khu Trung tâm 7 km về phía Nam, có sân bay dự bị và trận địa pháo yểm trợ; bị Trung đoàn 57 bắt sống toàn bộ vào đêm 7/5/1954.'
+            },
+            {
+                q: 'Anh hùng nào đã dũng cảm lấy thân mình chèn bánh pháo để cứu khẩu pháo cao xạ 37mm không bị rơi xuống vực trên dốc Chuối?',
+                options: ['Phan Đình Giót', 'Tô Vĩnh Diện', 'Nguyễn Văn Chức', 'Hoàng Văn Nô'],
+                answer: 1,
+                explain: 'Trong quá trình kéo pháo ra theo phương châm "Đánh chắc, tiến chắc" (1/2/1954), khi dây tời bị đứt, anh hùng Tô Vĩnh Diện đã lấy thân mình chèn bánh pháo cao xạ 37mm để cứu pháo.'
+            },
+            {
+                q: 'Chiến thắng Điện Biên Phủ (7/5/1954) đã trực tiếp buộc thực dân Pháp phải ký kết văn kiện quốc tế nào nhằm chấm dứt chiến tranh ở Đông Dương?',
+                options: ['Hiệp định Sơ bộ (6/3/1946)', 'Tạm ước Việt – Pháp (14/9/1946)', 'Hiệp định Giơnevơ (21/7/1954)', 'Hiệp định Pari (27/1/1973)'],
+                answer: 2,
+                explain: 'Chiến thắng Điện Biên Phủ giáng đòn quyết định vào ý chí xâm lược của thực dân Pháp, buộc Pháp phải ký Hiệp định Giơnevơ ngày 21/7/1954, công nhận độc lập, chủ quyền và toàn vẹn lãnh thổ của Việt Nam.'
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let answeredCurrent = false;
+
+        function renderQuestion() {
+            const item = quizData[currentQuizIdx];
+            answeredCurrent = false;
+
+            document.getElementById('quiz-progress-text').textContent = `Câu ${currentQuizIdx + 1} / ${quizData.length}`;
+            document.getElementById('quiz-score-text').textContent = `Điểm: ${quizScore}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = item.q;
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left p-4 rounded-xl border border-stone-200 bg-parchment/50 hover:bg-amber-50 hover:border-bronze-500 transition flex items-start gap-3 text-sm sm:text-base font-medium text-slate-800';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white border border-stone-300 flex items-center justify-center font-bold text-xs shrink-0 text-olive-900">${letters[idx]}</span><span>${opt}</span>`;
+                btn.onclick = () => selectOption(idx, btn);
+                optionsEl.appendChild(btn);
+            });
+
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.add('hidden');
+            fb.innerHTML = '';
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.add('hidden');
+            nextBtn.textContent = currentQuizIdx === quizData.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+        }
+
+        function selectOption(selectedIdx, clickedBtn) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const item = quizData[currentQuizIdx];
+            const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+            const fb = document.getElementById('quiz-feedback');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-amber-50', 'hover:border-bronze-500');
+                if (idx === item.answer) {
+                    btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 flex items-start gap-3 text-sm sm:text-base font-semibold text-emerald-950';
+                } else if (idx === selectedIdx && selectedIdx !== item.answer) {
+                    btn.className = 'w-full text-left p-4 rounded-xl border-2 border-crimson-600 bg-red-50 flex items-start gap-3 text-sm sm:text-base font-medium text-crimson-800';
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            if (selectedIdx === item.answer) {
+                quizScore++;
+                document.getElementById('quiz-score-text').textContent = `Điểm: ${quizScore}`;
+                fb.className = 'mt-5 p-4 rounded-xl text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-900';
+                fb.innerHTML = `<strong>Chính xác!</strong> ${item.explain}`;
+            } else {
+                fb.className = 'mt-5 p-4 rounded-xl text-sm leading-relaxed bg-red-50 border border-red-200 text-crimson-800';
+                fb.innerHTML = `<strong>Chưa chính xác.</strong> ${item.explain}`;
+            }
+
+            fb.classList.remove('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuizIdx < quizData.length - 1) {
+                currentQuizIdx++;
+                renderQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('quiz-final-score').textContent = `Bạn đạt ${quizScore} / ${quizData.length} điểm`;
+
+            const ratio = quizScore / quizData.length;
+            let msg = '';
+            if (ratio >= 0.85) {
+                msg = 'Xuất sắc! Bạn nắm rất chắc các mốc son, số liệu và nghệ thuật quân sự của Chiến dịch Điện Biên Phủ 1954.';
+            } else if (ratio >= 0.6) {
+                msg = 'Khá tốt! Bạn đã ghi nhớ phần lớn diễn biến chính. Hãy xem lại bản đồ chiến thuật để chinh phục trọn vẹn 16/16 câu nhé.';
+            } else {
+                msg = 'Hãy ôn lại phần Diễn biến 3 đợt tiến công và Bảng tương quan lực lượng ở phía trên rồi thử sức lại nhé!';
+            }
+            document.getElementById('quiz-final-msg').textContent = msg;
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Khởi chạy câu hỏi đầu tiên và chế độ bản đồ Toàn cảnh khi trang tải xong
+        window.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+            setMapPhase(0);
+        });
+    </script>
+</body>
+</html>
